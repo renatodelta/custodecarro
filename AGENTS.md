@@ -12,3 +12,6 @@
 ## 3. Monetização e Afiliados
 - O CSS (`.affiliate-box` em `css/theme.css`) e a configuração (`js/afiliados-config.js`) já estão prontos para Amazon e Shopee, mas os links de afiliado permanecem desativados nas páginas enquanto o foco principal é crescimento de tráfego orgânico e cliques.
 - Não incluir tags placeholder de AdSense (`ca-pub-0000000000000000`).
+
+## 4. Contexto Histórico e Infraestrutura
+- Para detalhes sobre infraestrutura (Cloudflare Pages `custodecarro-site`, GitHub Actions `auto-artigos.yml`/`seo-audit.yml`/`og-covers.yml`), histórico de decisões de SEO, análise de dados do Cloudflare/GSC e linha do tempo do projeto, consulte [CONTEXTO_PROJETO.md](CONTEXTO_PROJETO.md).
