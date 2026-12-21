@@ -198,7 +198,10 @@ def build_article_html(data: dict[str, Any], slug: str, now_iso: str, date_br: s
   <script type="application/ld+json">
 {json.dumps(ld_json, ensure_ascii=False, indent=2)}
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
   <link rel="preload" href="../css/base.css" as="style" />
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/compliance.css" />
