@@ -7,7 +7,7 @@
 ## 1. Infraestrutura, Repositório e Deploy
 - **Repositório GitHub (independente):** `https://github.com/renatodelta/custodecarro.git` (branch `main`, pasta local `C:\xampp\htdocs\custodecarro`).
   - O site foi desacoplado do repositório antigo `renatodelta/microsites` (`sites/custodecarro.com`), cujo conteúdo e workflows antigos já foram removidos (`fc7d494`).
-  - A credencial Git (`2.renatodelta@github.com`) já está salva no Windows Credential Manager para `git push` direto sem prompt interativo.
+  - A credencial Git (`renatodelta@github.com`) já está salva no Windows Credential Manager e em `.git-credentials` para `git push` direto sem prompt interativo.
 - **Hospedagem (Cloudflare Pages):**
   - Projeto ativo: **`custodecarro-site`** (`https://custodecarro-site.pages.dev`), conectado diretamente a `renatodelta/custodecarro` (`main`, raiz `/`).
   - Domínios configurados: `custodecarro.com` e `www.custodecarro.com` (CNAME com proxy Cloudflare ativo na zona `37a4d33df7e67eb2da941a2318f247d5`).
