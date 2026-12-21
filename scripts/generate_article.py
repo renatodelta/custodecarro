@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -83,20 +84,25 @@ def call_gemini(api_key: str, prompt: str) -> dict[str, Any]:
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
         }
-        try:
-            resp = requests.post(url, json=payload, timeout=120)
-            if not resp.ok:
-                last_err = f"{model} HTTP {resp.status_code}: {resp.text[:300]}"
+        for attempt in range(2):
+            try:
+                resp = requests.post(url, json=payload, timeout=120)
+                if resp.status_code in (429, 503) and attempt == 0:
+                    print(f"[warn] {model} HTTP {resp.status_code}, aguardando 5s para tentar novamente...")
+                    time.sleep(5)
+                    continue
+                if not resp.ok:
+                    last_err = f"{model} HTTP {resp.status_code}: {resp.text[:300]}"
+                    print(f"[warn] {last_err}")
+                    break
+                parts = resp.json()["candidates"][0]["content"]["parts"]
+                raw = "".join(p.get("text", "") for p in parts).strip()
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
+                return json.loads(raw)
+            except Exception as exc:
+                last_err = f"{model} erro: {exc}"
                 print(f"[warn] {last_err}")
-                continue
-            parts = resp.json()["candidates"][0]["content"]["parts"]
-            raw = "".join(p.get("text", "") for p in parts).strip()
-            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
-            return json.loads(raw)
-        except Exception as exc:
-            last_err = f"{model} erro: {exc}"
-            print(f"[warn] {last_err}")
-            continue
+                break
     raise RuntimeError(f"Nenhum modelo Gemini respondeu com JSON válido. Último erro: {last_err}")
 
 
