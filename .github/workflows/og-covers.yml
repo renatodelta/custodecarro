@@ -1,0 +1,42 @@
+name: Custo de Carro - Gerar Capas OG e Validar
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  og-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate OG SVG covers for articles
+        run: python scripts/generate_og_covers.py
+
+      - name: Run deterministic SEO & HTML audit
+        run: python scripts/audit_site.py
+
+      - name: Commit and push updated OG covers
+        run: |
+          git config user.name "Custo de Carro Bot"
+          git config user.email "bot@custodecarro.com"
+          git add assets/ artigos/
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteracao de capa OG para commitar."
+          else
+            git commit -m "chore(og): atualiza capas OG e meta tags [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

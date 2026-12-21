@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ6RXCVQFZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PZ6RXCVQFZ');
+  </script>
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.google-analytics.com" />
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Viagem: Combustível e Pedágio Online (2026)</title>
+  <meta name="description" content="Calcule o custo da viagem de carro somando combustível (gasolina, etanol ou diesel) e pedágios. Veja litros necessários e orçamento ida e volta." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://custodecarro.com/calculadoras/viagem-de-carro-com-pedagio" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de Viagem com Combustível e Pedágio",
+        "url": "https://custodecarro.com/calculadoras/viagem-de-carro-com-pedagio",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://custodecarro.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://custodecarro.com/calculadoras/" },
+          { "@type": "ListItem", "position": 3, "name": "Viagem com Pedágio", "item": "https://custodecarro.com/calculadoras/viagem-de-carro-com-pedagio" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preload" href="../css/base.css" as="style" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/compliance.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script defer src="../js/calculadoras-carro.js"></script>
+  <script defer src="../js/compliance.js"></script>
+  <script defer src="../js/afiliados-config.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="../"><img class="brand-logo" src="../assets/logo.svg" alt="Custo de Carro" width="250" height="58" /></a>
+      <nav>
+        <a href="./">Calculadoras</a>
+        <a href="../artigos/">Artigos</a>
+        <a href="../sobre">Sobre</a>
+        <a href="../contato">Contato</a>
+        <a href="../politica-de-privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">Início</a> <span>/</span> <a href="./">Calculadoras</a> <span>/</span> <span>Viagem com Pedágio</span>
+    </nav>
+
+    <h1>Calculadora de Viagem de Carro (Combustível + Pedágio)</h1>
+    <p>Planeje quanto vai gastar de gasolina, etanol ou diesel e pedágios antes de pegar a estrada — com estimativa de litros e orçamento ida e volta.</p>
+
+    <section class="card">
+      <div class="preset-bar">
+        <button type="button" class="preset-btn" data-preset='{"distancia":430,"consumo":13.5,"precoCombustivel":6.10,"pedagios":95}'>Exemplo: SP → RJ (430 km)</button>
+        <button type="button" class="preset-btn" data-preset='{"distancia":250,"consumo":12.5,"precoCombustivel":6.10,"pedagios":45}'>Viagem Curta (250 km)</button>
+      </div>
+
+      <form class="tool-form" id="calcForm" data-calc="viagem-com-pedagio">
+        <div class="field">
+          <label for="distancia">Distância da viagem — só ida (km)</label>
+          <input type="number" step="1" min="1" id="distancia" name="distancia" value="300" required />
+        </div>
+        <div class="field">
+          <label for="consumo">Consumo do carro na estrada (km/l)</label>
+          <input type="number" step="0.1" min="0.1" id="consumo" name="consumo" value="13.5" required />
+        </div>
+        <div class="field">
+          <label for="precoCombustivel">Preço do combustível (R$/litro)</label>
+          <input type="number" step="0.01" min="0" id="precoCombustivel" name="precoCombustivel" value="6.10" required />
+        </div>
+        <div class="field">
+          <label for="pedagios">Total de pedágios — só ida (R$)</label>
+          <input type="number" step="0.01" min="0" id="pedagios" name="pedagios" value="48" />
+        </div>
+        <button class="btn" type="submit">Calcular custo da viagem</button>
+      </form>
+      <div id="resultadoWrap" style="display: none; margin-top: 24px;">
+        <div class="result" id="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 24px;">
+      <h2>Dicas rápidas antes de viajar de carro</h2>
+      <ul>
+        <li><strong>Gasolina vs Etanol na estrada:</strong> o etanol só compensa se custar até 70% do preço da gasolina; em viagens longas, a gasolina costuma dar mais autonomia e menos paradas.</li>
+        <li><strong>Calibragem para carro carregado:</strong> com bagageiro cheio e passageiros, use a pressão indicada na porta/manual para carro carregado (reduz consumo e evita aquecimento dos pneus).</li>
+        <li><strong>Margem de segurança:</strong> some 10% a 15% sobre o valor calculado para trânsito, desvios e ar-condicionado.</li>
+      </ul>
+
+      <div class="related-box">
+        <h3>Outras ferramentas de viagem e consumo</h3>
+        <div class="related-links">
+          <a class="related-link" href="./gasto-combustivel">Calculadora de Combustível Mensal<span>Estime litros e gasto por mês</span></a>
+          <a class="related-link" href="../artigos/quanto-custa-viajar-de-carro">Guia: Quanto custa viajar de carro<span>Checklist completo de custos</span></a>
+          <a class="related-link" href="./custo-por-km">Calculadora de Custo por KM<span>Veja o custo real por km</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">© 2026 Custo de Carro - Todos os direitos reservados.</p>
+      <p class="site-footer__links">
+        <a href="../sobre">Sobre</a> <span>|</span> <a href="../contato">Contato</a> <span>|</span> <a href="../politica-de-privacidade">Política de Privacidade</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

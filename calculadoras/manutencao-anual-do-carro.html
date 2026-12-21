@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ6RXCVQFZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PZ6RXCVQFZ');
+  </script>
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.google-analytics.com" />
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Manutenção do Carro Online e Grátis (2026)</title>
+  <meta name="description" content="Calcule quanto custa a manutenção anual do carro somando revisões programadas, troca de pneus e reserva para reparos. Veja quanto guardar por mês." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://custodecarro.com/calculadoras/manutencao-anual-do-carro" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de Manutenção Anual do Carro",
+        "url": "https://custodecarro.com/calculadoras/manutencao-anual-do-carro",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://custodecarro.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://custodecarro.com/calculadoras/" },
+          { "@type": "ListItem", "position": 3, "name": "Manutenção Anual", "item": "https://custodecarro.com/calculadoras/manutencao-anual-do-carro" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quanto devo guardar por mês para cobrir reparos e revisões do meu carro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para carros populares (Onix, HB20, Kwid, Mobi, Polo), uma reserva de R$ 150 a R$ 250 por mês costuma cobrir revisões anuais, óleo, filtros, freios e rateio de pneus. Em SUVs e picapes 4x4, reserve R$ 350 a R$ 600 por mês."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preload" href="../css/base.css" as="style" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/compliance.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script defer src="../js/calculadoras-carro.js"></script>
+  <script defer src="../js/compliance.js"></script>
+  <script defer src="../js/afiliados-config.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="../"><img class="brand-logo" src="../assets/logo.svg" alt="Custo de Carro" width="250" height="58" /></a>
+      <nav>
+        <a href="./">Calculadoras</a>
+        <a href="../artigos/">Artigos</a>
+        <a href="../sobre">Sobre</a>
+        <a href="../contato">Contato</a>
+        <a href="../politica-de-privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">Início</a> <span>/</span> <a href="./">Calculadoras</a> <span>/</span> <span>Manutenção Anual</span>
+    </nav>
+
+    <h1>Calculadora de Manutenção e Revisão Anual do Carro</h1>
+    <p>Calcule quanto guardar por mês para não tomar susto na oficina com revisão programada, troca de óleo, freios, correia e pneus.</p>
+
+    <section class="card">
+      <div class="preset-bar">
+        <button type="button" class="preset-btn" data-preset='{"revisoes":1,"custoPorRevisao":850,"pneus":600,"imprevistos":500}'>Popular (Onix / HB20 / Kwid)</button>
+        <button type="button" class="preset-btn" data-preset='{"revisoes":1,"custoPorRevisao":1400,"pneus":1100,"imprevistos":900}'>SUV Compacto</button>
+        <button type="button" class="preset-btn" data-preset='{"revisoes":2,"custoPorRevisao":1800,"pneus":1800,"imprevistos":1400}'>SUV 4x4 / Picape</button>
+      </div>
+
+      <form class="tool-form" id="calcForm" data-calc="manutencao-anual">
+        <div class="field">
+          <label for="revisoes">Número de revisões por ano</label>
+          <input type="number" step="1" min="0" id="revisoes" name="revisoes" value="1" required />
+        </div>
+        <div class="field">
+          <label for="custoPorRevisao">Custo médio por revisão (R$)</label>
+          <input type="number" step="0.01" min="0" id="custoPorRevisao" name="custoPorRevisao" value="850" required />
+        </div>
+        <div class="field">
+          <label for="pneus">Rateio anual de pneus e alinhamento (R$)</label>
+          <input type="number" step="0.01" min="0" id="pneus" name="pneus" value="600" />
+        </div>
+        <div class="field">
+          <label for="imprevistos">Reserva anual para peças/freios/bateria (R$)</label>
+          <input type="number" step="0.01" min="0" id="imprevistos" name="imprevistos" value="500" />
+        </div>
+        <button class="btn" type="submit">Calcular manutenção anual</button>
+      </form>
+      <div id="resultadoWrap" style="display: none; margin-top: 24px;">
+        <div class="result" id="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 24px;">
+      <h2>Quanto custa manter um carro por categoria (valores médios)</h2>
+      <div class="article-table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Revisão Básica</th>
+              <th>Jogo de 4 Pneus (rateio 3 anos)</th>
+              <th>Reserva Mensal Ideal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Popular 1.0 (Kwid, Mobi, Onix, HB20)</td>
+              <td>R$ 650 – R$ 1.100</td>
+              <td>R$ 1.400 – R$ 2.200</td>
+              <td>R$ 160 – R$ 250/mês</td>
+            </tr>
+            <tr>
+              <td>SUV Compacto</td>
+              <td>R$ 1.000 – R$ 1.700</td>
+              <td>R$ 2.400 – R$ 3.600</td>
+              <td>R$ 280 – R$ 400/mês</td>
+            </tr>
+            <tr>
+              <td>SUV 4x4 / Picape Média</td>
+              <td>R$ 1.500 – R$ 2.800</td>
+              <td>R$ 3.800 – R$ 6.000</td>
+              <td>R$ 450 – R$ 700/mês</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="related-box">
+        <h3>Tabelas detalhadas por marca e modelo</h3>
+        <div class="related-links">
+          <a class="related-link" href="../artigos/tabela-custo-manutencao-revisao-carros-populares">Tabela: Kwid, HB20, Onix, VW e Mobi<span>Valores por revisão de 10 mil a 60 mil km</span></a>
+          <a class="related-link" href="../artigos/quanto-custa-manutencao-suv-picape-brasil">Manutenção de SUVs e Picapes<span>Pneus, freios, correia e custo em 5 anos</span></a>
+          <a class="related-link" href="./troca-de-oleo-anual">Calculadora de Troca de Óleo<span>Planeje o gasto anual com lubrificante</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">© 2026 Custo de Carro - Todos os direitos reservados.</p>
+      <p class="site-footer__links">
+        <a href="../sobre">Sobre</a> <span>|</span> <a href="../contato">Contato</a> <span>|</span> <a href="../politica-de-privacidade">Política de Privacidade</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

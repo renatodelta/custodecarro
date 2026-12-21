@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ6RXCVQFZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PZ6RXCVQFZ');
+  </script>
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.google-analytics.com" />
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora Custo do Carro Online e Grátis (2026) | Custo de Carro</title>
+  <meta name="description" content="Calculadora de custo do carro completa: simule quanto custa manter seu carro por mês, por ano e por km somando combustível, seguro, IPVA, manutenção e depreciação." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://custodecarro.com/calculadoras/simulador-principal" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora Custo do Carro Completa",
+        "url": "https://custodecarro.com/calculadoras/simulador-principal",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://custodecarro.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://custodecarro.com/calculadoras/" },
+          { "@type": "ListItem", "position": 3, "name": "Simulador de Custo do Carro", "item": "https://custodecarro.com/calculadoras/simulador-principal" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quanto custa manter um carro popular por mês no Brasil?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Para um carro popular entre R$ 55 mil e R$ 75 mil rodando 1.000 km por mês, o custo total costuma ficar entre R$ 1.400 e R$ 2.100 por mês somando combustível, seguro, IPVA, manutenção e depreciação."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Por que devo incluir a depreciação na conta do carro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A depreciação é a perda de valor do veículo ao longo do ano (em média 8% a 12% ao ano). Mesmo não saindo do bolso todo mês, ela reduz seu patrimônio na hora da troca ou venda."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preload" href="../css/base.css" as="style" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/compliance.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script defer src="../js/calculadoras-carro.js"></script>
+  <script defer src="../js/compliance.js"></script>
+  <script defer src="../js/afiliados-config.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="../"><img class="brand-logo" src="../assets/logo.svg" alt="Custo de Carro" width="250" height="58" /></a>
+      <nav>
+        <a href="./">Calculadoras</a>
+        <a href="../artigos/">Artigos</a>
+        <a href="../sobre">Sobre</a>
+        <a href="../contato">Contato</a>
+        <a href="../politica-de-privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">Início</a> <span>/</span> <a href="./">Calculadoras</a> <span>/</span> <span>Simulador de Custo do Carro</span>
+    </nav>
+
+    <h1>Calculadora Custo do Carro: Mensal, Anual e Por KM</h1>
+    <p>Simule em segundos quanto você realmente gasta para manter um carro no Brasil, incluindo os custos invisíveis como IPVA proporcional e depreciação.</p>
+
+    <section class="card">
+      <div class="preset-bar" aria-label="Cenários prontos">
+        <button type="button" class="preset-btn" data-preset='{"precoCarro":65000,"taxaDepreciacao":9,"kmMes":1000,"consumo":11.5,"precoCombustivel":6.10,"seguroMensal":220,"manutencaoMensal":180,"ipvaAnual":2400}'>Cenário: Carro Popular (1.000 km/mês)</button>
+        <button type="button" class="preset-btn" data-preset='{"precoCarro":80000,"taxaDepreciacao":12,"kmMes":4500,"consumo":11,"precoCombustivel":5.90,"seguroMensal":380,"manutencaoMensal":550,"ipvaAnual":3200}'>Cenário: Motorista Uber/99 (4.500 km/mês)</button>
+        <button type="button" class="preset-btn" data-preset='{"precoCarro":135000,"taxaDepreciacao":10,"kmMes":1200,"consumo":9.5,"precoCombustivel":6.15,"seguroMensal":420,"manutencaoMensal":350,"ipvaAnual":5200}'>Cenário: SUV Compacto (1.200 km/mês)</button>
+      </div>
+
+      <form class="tool-form" id="calcForm" data-calc="custo-mensal">
+        <div class="field">
+          <label for="precoCarro">Valor do veículo na FIPE (R$)</label>
+          <input type="number" step="0.01" min="0" id="precoCarro" name="precoCarro" value="65000" required />
+        </div>
+        <div class="field">
+          <label for="taxaDepreciacao">Depreciação anual estimada (%)</label>
+          <input type="number" step="0.1" min="0" max="30" id="taxaDepreciacao" name="taxaDepreciacao" value="9" required />
+        </div>
+        <div class="field">
+          <label for="kmMes">Quilometragem por mês (km)</label>
+          <input type="number" step="1" min="1" id="kmMes" name="kmMes" value="1000" required />
+        </div>
+        <div class="field">
+          <label for="consumo">Consumo médio do carro (km/l)</label>
+          <input type="number" step="0.1" min="0.1" id="consumo" name="consumo" value="11.5" required />
+        </div>
+        <div class="field">
+          <label for="precoCombustivel">Preço do combustível (R$/litro)</label>
+          <input type="number" step="0.01" min="0" id="precoCombustivel" name="precoCombustivel" value="6.10" required />
+        </div>
+        <div class="field">
+          <label for="seguroMensal">Seguro mensal (R$)</label>
+          <input type="number" step="0.01" min="0" id="seguroMensal" name="seguroMensal" value="220" />
+        </div>
+        <div class="field">
+          <label for="manutencaoMensal">Reserva mensal de manutenção (R$)</label>
+          <input type="number" step="0.01" min="0" id="manutencaoMensal" name="manutencaoMensal" value="180" />
+        </div>
+        <div class="field">
+          <label for="ipvaAnual">IPVA + Licenciamento anual (R$)</label>
+          <input type="number" step="0.01" min="0" id="ipvaAnual" name="ipvaAnual" value="2400" />
+        </div>
+        <button class="btn" type="submit">Calcular custo completo</button>
+      </form>
+      <div id="resultadoWrap" style="display: none; margin-top: 24px;">
+        <div class="result" id="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 24px;">
+      <h2>Como interpretar o resultado da calculadora</h2>
+      <p>Ao somar todos os custos fixos e variáveis, a maioria dos motoristas percebe que <strong>o combustível representa apenas 30% a 40% do gasto real</strong>. Em carros seminovos e zero km, a soma de <strong>depreciação + seguro + IPVA</strong> costuma pesar tanto quanto ou mais do que o posto.</p>
+
+      <div class="article-table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Perfil do Veículo</th>
+              <th>Média Mensal</th>
+              <th>Média Anual</th>
+              <th>Custo por KM (1.000 km/mês)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Popular 1.0 (Kwid, Mobi, HB20, Onix)</td>
+              <td>R$ 1.450 – R$ 1.950</td>
+              <td>R$ 17.400 – R$ 23.400</td>
+              <td>R$ 1,45 – R$ 1,95/km</td>
+            </tr>
+            <tr>
+              <td>Sedã / Hatch Médio</td>
+              <td>R$ 2.100 – R$ 2.900</td>
+              <td>R$ 25.200 – R$ 34.800</td>
+              <td>R$ 2,10 – R$ 2,90/km</td>
+            </tr>
+            <tr>
+              <td>SUV Compacto / 4x4</td>
+              <td>R$ 2.800 – R$ 4.300</td>
+              <td>R$ 33.600 – R$ 51.600</td>
+              <td>R$ 2,80 – R$ 4,30/km</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="faq-section">
+        <h2>Perguntas frequentes</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Quanto custa manter um carro popular por mês no Brasil?</summary>
+            <p>Para um carro popular entre R$ 55 mil e R$ 75 mil rodando 1.000 km por mês, o custo total fica em média entre R$ 1.450 e R$ 1.950 por mês considerando combustível, seguro, IPVA, manutenção e depreciação.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quanto devo guardar por mês para manutenção?</summary>
+            <p>Para carros populares em bom estado, reserve entre R$ 150 e R$ 250 por mês (R$ 1.800 a R$ 3.000/ano) para cobrir revisões, troca de óleo, filtros, freios e reserva para pneus.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <h3>Continue sua análise</h3>
+        <div class="related-links">
+          <a class="related-link" href="./custo-por-km">Calculadora de Custo por KM<span>Ideal para Uber, 99 e reembolso</span></a>
+          <a class="related-link" href="./carro-vs-uber">Calculadora Carro vs Uber<span>Vale mais vender o carro e usar app?</span></a>
+          <a class="related-link" href="../artigos/tabela-custo-manutencao-revisao-carros-populares">Tabela de Manutenção por Modelo<span>Kwid, HB20, Onix, VW e Mobi</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">© 2026 Custo de Carro - Todos os direitos reservados.</p>
+      <p class="site-footer__links">
+        <a href="../sobre">Sobre</a> <span>|</span> <a href="../contato">Contato</a> <span>|</span> <a href="../politica-de-privacidade">Política de Privacidade</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

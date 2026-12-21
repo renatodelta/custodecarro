@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /artigos/
+Allow: /calculadoras/
+Disallow: /assets/
+Disallow: /css/
+Disallow: /js/
+Disallow: /config/
+Disallow: /templates/
+Disallow: *obrigado-contato*
+
+Sitemap: https://custodecarro.com/sitemap.xml

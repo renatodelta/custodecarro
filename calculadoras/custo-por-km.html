@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ6RXCVQFZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PZ6RXCVQFZ');
+  </script>
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="preconnect" href="https://www.google-analytics.com" />
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Custo por KM Rodado Online e Grátis (2026)</title>
+  <meta name="description" content="Calcule o valor do km rodado do seu carro somando combustível, manutenção, seguro, IPVA e depreciação. Veja quanto cobrar por km rodado na Uber, 99 ou trabalho." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://custodecarro.com/calculadoras/custo-por-km" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de Custo por KM Rodado",
+        "url": "https://custodecarro.com/calculadoras/custo-por-km",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://custodecarro.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Calculadoras", "item": "https://custodecarro.com/calculadoras/" },
+          { "@type": "ListItem", "position": 3, "name": "Custo por KM", "item": "https://custodecarro.com/calculadoras/custo-por-km" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qual o valor médio do km rodado de um carro no Brasil?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Considerando apenas combustível, o custo fica entre R$ 0,45 e R$ 0,65/km. Quando você soma manutenção, pneus, seguro, IPVA e depreciação, o custo real por km varia de R$ 1,10 a R$ 1,90 para carros populares."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quanto cobrar por km rodado em Uber, 99 ou viagem particular?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Motoristas de aplicativo costumam buscar corridas acima de R$ 1,60 a R$ 2,00 por km total (incluindo deslocamento até o passageiro) para cobrir custos operacionais e gerar lucro líquido."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preload" href="../css/base.css" as="style" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/compliance.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <script defer src="../js/calculadoras-carro.js"></script>
+  <script defer src="../js/compliance.js"></script>
+  <script defer src="../js/afiliados-config.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="../"><img class="brand-logo" src="../assets/logo.svg" alt="Custo de Carro" width="250" height="58" /></a>
+      <nav>
+        <a href="./">Calculadoras</a>
+        <a href="../artigos/">Artigos</a>
+        <a href="../sobre">Sobre</a>
+        <a href="../contato">Contato</a>
+        <a href="../politica-de-privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../">Início</a> <span>/</span> <a href="./">Calculadoras</a> <span>/</span> <span>Custo por KM</span>
+    </nav>
+
+    <h1>Calculadora de Custo por KM Rodado</h1>
+    <p>Descubra o valor real do quilômetro rodado do seu veículo — essencial para motoristas de aplicativo (Uber/99), frotas e reembolso por km.</p>
+
+    <section class="card">
+      <div class="preset-bar">
+        <button type="button" class="preset-btn" data-preset='{"combustivel":530,"manutencao":180,"seguro":220,"ipva":200,"depreciacao":450,"km":1000}'>Uso Particular (1.000 km/mês)</button>
+        <button type="button" class="preset-btn" data-preset='{"combustivel":2400,"manutencao":600,"seguro":380,"ipva":250,"depreciacao":750,"km":4500}'>Motorista de App (4.500 km/mês)</button>
+      </div>
+
+      <form class="tool-form" id="calcForm" data-calc="custo-km">
+        <div class="field">
+          <label for="combustivel">Gasto mensal com combustível (R$)</label>
+          <input type="number" step="0.01" min="0" id="combustivel" name="combustivel" value="530" required />
+        </div>
+        <div class="field">
+          <label for="manutencao">Reserva mensal de manutenção e pneus (R$)</label>
+          <input type="number" step="0.01" min="0" id="manutencao" name="manutencao" value="180" />
+        </div>
+        <div class="field">
+          <label for="seguro">Seguro mensal (R$)</label>
+          <input type="number" step="0.01" min="0" id="seguro" name="seguro" value="220" />
+        </div>
+        <div class="field">
+          <label for="ipva">IPVA proporcional por mês (R$)</label>
+          <input type="number" step="0.01" min="0" id="ipva" name="ipva" value="200" />
+        </div>
+        <div class="field">
+          <label for="depreciacao">Depreciação mensal estimada (R$)</label>
+          <input type="number" step="0.01" min="0" id="depreciacao" name="depreciacao" value="450" />
+        </div>
+        <div class="field">
+          <label for="km">Quilometragem mensal (km)</label>
+          <input type="number" step="1" min="1" id="km" name="km" value="1000" required />
+        </div>
+        <button class="btn" type="submit">Calcular custo por km</button>
+      </form>
+      <div id="resultadoWrap" style="display: none; margin-top: 24px;">
+        <div class="result" id="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 24px;">
+      <h2>Tabela de referência: quanto custa o km rodado</h2>
+      <p>Quem roda mais dilui os custos fixos (IPVA, seguro e parte da depreciação), derrubando o custo por km — mas aumenta o desgaste de óleo, pneus, freios e suspensão.</p>
+
+      <div class="article-table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Perfil de Uso</th>
+              <th>KM/Mês</th>
+              <th>Custo Combustível/km</th>
+              <th>Custo Total Real/km</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Uso urbano leve (carro popular)</td>
+              <td>800 km</td>
+              <td>R$ 0,53/km</td>
+              <td>R$ 1,75 – R$ 2,10/km</td>
+            </tr>
+            <tr>
+              <td>Uso misto padrão</td>
+              <td>1.500 km</td>
+              <td>R$ 0,50/km</td>
+              <td>R$ 1,25 – R$ 1,55/km</td>
+            </tr>
+            <tr>
+              <td>Motorista de App (Uber/99)</td>
+              <td>4.500 km</td>
+              <td>R$ 0,48/km</td>
+              <td>R$ 0,95 – R$ 1,20/km</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="faq-section">
+        <h2>Perguntas frequentes sobre valor do km rodado</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Qual a fórmula para calcular o custo por km rodado?</summary>
+            <p>Some todos os gastos do mês (combustível + manutenção + seguro + IPVA/12 + depreciação/12) e divida pela quilometragem rodada no mesmo mês. Exemplo: R$ 1.500 / 1.000 km = R$ 1,50 por km.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quanto cobrar por km rodado em trabalho ou app?</summary>
+            <p>Se o seu custo operacional é R$ 1,00/km, cobrar R$ 1,00 apenas empata. Para sobrar lucro líquido pelo seu tempo e risco, o ideal é operar acima de R$ 1,50 a R$ 2,00/km.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <h3>Leituras recomendadas</h3>
+        <div class="related-links">
+          <a class="related-link" href="../artigos/quanto-custa-manter-carro-para-uber">Quanto custa manter carro para Uber<span>Contas reais de lucro e km rodado/ano</span></a>
+          <a class="related-link" href="./gasto-combustivel">Calculadora de Combustível<span>Calcule litros e gasto mensal na bomba</span></a>
+          <a class="related-link" href="../artigos/como-calcular-gasto-de-combustivel-por-km">Como calcular combustível por km<span>Passo a passo simples</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">© 2026 Custo de Carro - Todos os direitos reservados.</p>
+      <p class="site-footer__links">
+        <a href="../sobre">Sobre</a> <span>|</span> <a href="../contato">Contato</a> <span>|</span> <a href="../politica-de-privacidade">Política de Privacidade</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
