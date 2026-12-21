@@ -44,14 +44,40 @@ def save_history(data: dict[str, list[str]]) -> None:
     HISTORY_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def call_gemini(api_key: str, prompt: str) -> dict[str, Any]:
-    models = [
+def discover_gemini_models(api_key: str) -> list[str]:
+    preferred = [
         os.getenv("GEMINI_TEXT_MODEL", "").strip(),
         "gemini-2.5-flash",
         "gemini-2.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-flash-latest",
         "gemini-2.0-flash",
     ]
-    for model in [m for m in models if m]:
+    ordered = [m for m in preferred if m]
+    try:
+        resp = requests.get(f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}", timeout=30)
+        if resp.ok:
+            available = []
+            for item in resp.json().get("models", []):
+                methods = item.get("supportedGenerationMethods") or []
+                name = (item.get("name") or "").replace("models/", "")
+                if "generateContent" in methods and name and not any(x in name for x in ("embedding", "aqa", "image", "tts", "audio")):
+                    available.append(name)
+            flash = [m for m in available if "flash" in m]
+            pro = [m for m in available if "pro" in m]
+            for m in flash + pro + available:
+                if m not in ordered:
+                    ordered.append(m)
+        else:
+            print(f"[warn] ListModels HTTP {resp.status_code}: {resp.text[:300]}")
+    except Exception as exc:
+        print(f"[warn] Falha ao listar modelos Gemini: {exc}")
+    return ordered
+
+
+def call_gemini(api_key: str, prompt: str) -> dict[str, Any]:
+    last_err = ""
+    for model in discover_gemini_models(api_key):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
@@ -60,14 +86,18 @@ def call_gemini(api_key: str, prompt: str) -> dict[str, Any]:
         try:
             resp = requests.post(url, json=payload, timeout=120)
             if not resp.ok:
+                last_err = f"{model} HTTP {resp.status_code}: {resp.text[:300]}"
+                print(f"[warn] {last_err}")
                 continue
             parts = resp.json()["candidates"][0]["content"]["parts"]
             raw = "".join(p.get("text", "") for p in parts).strip()
             raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
             return json.loads(raw)
-        except Exception:
+        except Exception as exc:
+            last_err = f"{model} erro: {exc}"
+            print(f"[warn] {last_err}")
             continue
-    raise RuntimeError("Nenhum modelo Gemini respondeu com JSON válido.")
+    raise RuntimeError(f"Nenhum modelo Gemini respondeu com JSON válido. Último erro: {last_err}")
 
 
 def build_article_html(data: dict[str, Any], slug: str, now_iso: str, date_br: str) -> str:
